@@ -1,0 +1,3562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bokehbox Studios — Small screen. Big impact.</title>
+  <meta name="description" content="Bokehbox Studios is an AI-assisted video production, creative agency, and COA-licensed architecture &amp; interior design studio led by Ar. Karmukilan K (CA/2026/200255)." />
+
+  <!-- Google Fonts: Bricolage Grotesque & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — DARK CINEMATIC DEFAULT & LIGHT THEME
+       ========================================================================== */
+    :root {
+      --bg: #120f2b;
+      --bg-elevated: #1c1740;
+      --bg-elevated-2: #241e52;
+      --surface-glass: rgba(28, 23, 64, 0.78);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      --text: #f5f3ff;
+      --text-muted: #c2bddc;
+      --text-subtle: #9690b8;
+
+      --amber: #ffb347;
+      --rose: #ff6f91;
+      --teal: #3fd0c9;
+
+      --accent-amber-soft: rgba(255, 179, 71, 0.16);
+      --accent-rose-soft: rgba(255, 111, 145, 0.16);
+      --accent-teal-soft: rgba(63, 208, 201, 0.16);
+
+      --btn-primary-bg: #ffb347;
+      --btn-primary-text: #120f2b;
+      --btn-primary-hover: #ffc46d;
+
+      --shadow-card: 0 18px 45px rgba(5, 3, 18, 0.42);
+      --shadow-glow: 0 0 36px rgba(255, 179, 71, 0.18);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+      --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+
+      --container: 1180px;
+      --nav-height: 74px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8f6ff;
+        --bg-elevated: #ffffff;
+        --bg-elevated-2: #efeafc;
+        --surface-glass: rgba(248, 246, 255, 0.86);
+        --border: rgba(28, 23, 64, 0.12);
+        --border-strong: rgba(28, 23, 64, 0.24);
+
+        --text: #161233;
+        --text-muted: #4b456d;
+        --text-subtle: #6b658c;
+
+        --amber: #d97c00;
+        --rose: #d93c66;
+        --teal: #0e8f89;
+
+        --accent-amber-soft: rgba(217, 124, 0, 0.12);
+        --accent-rose-soft: rgba(217, 60, 102, 0.11);
+        --accent-teal-soft: rgba(14, 143, 137, 0.12);
+
+        --btn-primary-bg: #1c1740;
+        --btn-primary-text: #ffffff;
+        --btn-primary-hover: #2c2463;
+
+        --shadow-card: 0 14px 36px rgba(28, 23, 64, 0.08);
+        --shadow-glow: 0 0 30px rgba(217, 124, 0, 0.12);
+      }
+    }
+
+    /* ==========================================================================
+       2. RESET, ACCESSIBILITY & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img, svg, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--teal);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 10px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--amber);
+      color: #120f2b;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 72px 0;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 96px 0;
+      }
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-teal-soft);
+      color: var(--teal);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .section-eyebrow.amber {
+      background: var(--accent-amber-soft);
+      color: var(--amber);
+    }
+
+    .section-eyebrow.rose {
+      background: var(--accent-rose-soft);
+      color: var(--rose);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      font-size: clamp(1rem, 1.8vw, 1.125rem);
+    }
+
+    /* ==========================================================================
+       3. BUTTONS & INTERACTIVE CONTROLS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--amber);
+      background: var(--bg-elevated-2);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       4. STICKY NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: var(--nav-height);
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a.nav-item {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a.nav-item:hover {
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--nav-height) 0 auto 0;
+      z-index: 190;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 20px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-drawer-list a.nav-item {
+      padding: 10px 6px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-drawer-list .btn {
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+      .menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       5. HERO & BOKEH ORBS + LED SHOWROOM STRIP
+       ========================================================================== */
+    .hero {
+      padding: 64px 0 76px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bokeh-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    @media (prefers-color-scheme: light) {
+      .bokeh-orb {
+        opacity: 0.28;
+      }
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, var(--amber) 0%, transparent 72%);
+      top: -60px;
+      left: -50px;
+      animation: driftA 22s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, var(--rose) 0%, transparent 72%);
+      top: 12%;
+      right: -80px;
+      animation: driftB 26s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, var(--teal) 0%, transparent 72%);
+      bottom: 8%;
+      left: 22%;
+      animation: driftC 20s ease-in-out infinite alternate;
+    }
+
+    .orb-4 {
+      width: 170px;
+      height: 170px;
+      background: radial-gradient(circle, var(--amber) 0%, transparent 72%);
+      top: 42%;
+      right: 26%;
+      opacity: 0.3;
+      animation: driftB 18s ease-in-out infinite alternate-reverse;
+    }
+
+    .orb-5 {
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle, var(--teal) 0%, transparent 72%);
+      top: 18%;
+      left: 38%;
+      opacity: 0.28;
+      animation: driftA 24s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes driftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(42px, 34px, 0) scale(1.12); }
+    }
+
+    @keyframes driftB {
+      0% { transform: translate3d(0, 0, 0) scale(1.06); }
+      100% { transform: translate3d(-46px, 28px, 0) scale(0.95); }
+    }
+
+    @keyframes driftC {
+      0% { transform: translate3d(0, 0, 0) scale(0.96); }
+      100% { transform: translate3d(30px, -36px, 0) scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.55rem, 8.2vw, 5.1rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      animation: focusPull 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes focusPull {
+      0% {
+        filter: blur(18px);
+        opacity: 0.35;
+        transform: scale(1.03);
+      }
+      55% {
+        filter: blur(4px);
+        opacity: 0.85;
+      }
+      100% {
+        filter: blur(0);
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .hero-headline .accent-word {
+      background: linear-gradient(120deg, var(--amber), var(--rose), var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 630px;
+      margin: 0 auto 30px;
+      font-size: clamp(1.04rem, 2.2vw, 1.24rem);
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    /* LED Showroom Strip */
+    .showroom-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin-inline: auto;
+    }
+
+    .led-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: rgba(12, 9, 30, 0.86);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 720px) {
+      .led-strip {
+        grid-template-columns: 1.65fr 1fr 1fr;
+        gap: 16px;
+        padding: 16px;
+      }
+    }
+
+    .led-screen {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 170px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      isolation: isolate;
+      color: #ffffff;
+    }
+
+    @media (min-width: 720px) {
+      .led-screen {
+        aspect-ratio: auto;
+        min-height: 220px;
+      }
+    }
+
+    .led-screen::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      z-index: -2;
+      background-size: 200% 200%;
+      animation: ledFlow 14s ease-in-out infinite alternate;
+    }
+
+    .led-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 1px,
+          rgba(0, 0, 0, 0.22) 2px,
+          rgba(0, 0, 0, 0.22) 4px
+        );
+      pointer-events: none;
+    }
+
+    .led-1::before {
+      background-image: linear-gradient(130deg, #2d1a63, #ff6f91, #ffb347, #1c1740);
+    }
+
+    .led-2::before {
+      background-image: linear-gradient(145deg, #0f3a4a, #3fd0c9, #241e52, #ff6f91);
+      animation-duration: 17s;
+    }
+
+    .led-3::before {
+      background-image: linear-gradient(125deg, #4a2346, #ffb347, #3fd0c9, #1c1740);
+      animation-duration: 19s;
+    }
+
+    @keyframes ledFlow {
+      0% { transform: translate3d(-4%, -4%, 0) scale(1.05); background-position: 0% 40%; }
+      100% { transform: translate3d(4%, 4%, 0) scale(1.14); background-position: 100% 60%; }
+    }
+
+    .led-tag {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 15, 43, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .led-label {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .led-sub {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .showroom-caption {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-subtle);
+    }
+
+    /* ==========================================================================
+       6. CORE PRACTICE — ARCHITECTURE & INTERIOR DESIGN SHOWCASE
+       ========================================================================== */
+    .core-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .core-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .core-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .core-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      top: -90px;
+      right: -70px;
+      filter: blur(55px);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .core-card.arch::before { background: var(--amber); }
+    .core-card.interior::before { background: var(--teal); }
+
+    .core-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .core-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--accent-amber-soft);
+      color: var(--amber);
+    }
+
+    .core-badge.teal {
+      background: var(--accent-teal-soft);
+      color: var(--teal);
+    }
+
+    .core-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .core-list li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .core-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .core-card.interior .core-list li::before {
+      background: var(--teal);
+    }
+
+    .core-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       7. SERVICES (11 CARDS WITH 16:9 DEMO SLOTS)
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .service-card.is-core {
+      border-color: rgba(255, 179, 71, 0.45);
+      box-shadow: 0 12px 32px rgba(255, 179, 71, 0.08);
+    }
+
+    .demo-slot-16x9 {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px;
+      text-align: center;
+      color: #ffffff;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      isolation: isolate;
+    }
+
+    .demo-slot-16x9 .slot-bokeh {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      filter: blur(22px);
+      opacity: 0.55;
+      z-index: -1;
+      top: -18px;
+      right: -14px;
+    }
+
+    .demo-slot-16x9 .play-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(18, 15, 43, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .demo-slot-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .demo-slot-hint {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .service-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-num {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+    }
+
+    .service-desc {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .service-note {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       8. ABOUT BOKEHBOX STUDIOS & AR. KARMUKILAN K
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .about-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 32px;
+      }
+    }
+
+    .about-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .about-story {
+      display: grid;
+      gap: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .coa-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(255, 179, 71, 0.35);
+      color: var(--amber);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .credentials-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cred-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .cred-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .cred-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .cred-org {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .founder-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .portrait-slot {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-height: 360px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 20px;
+      text-align: center;
+      color: #ffffff;
+      background: linear-gradient(155deg, #21194d 0%, #3d2254 52%, #183a4a 100%);
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+    }
+
+    .portrait-slot::before,
+    .portrait-slot::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      pointer-events: none;
+    }
+
+    .portrait-slot::before {
+      width: 140px;
+      height: 140px;
+      background: var(--amber);
+      opacity: 0.38;
+      top: 16%;
+      left: 14%;
+    }
+
+    .portrait-slot::after {
+      width: 160px;
+      height: 160px;
+      background: var(--rose);
+      opacity: 0.34;
+      top: 28%;
+      right: 10%;
+    }
+
+    .portrait-overlay {
+      position: relative;
+      z-index: 1;
+      background: rgba(18, 15, 43, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      backdrop-filter: blur(8px);
+      width: 100%;
+    }
+
+    .founder-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--amber);
+    }
+
+    .stat-box span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       9. STATEMENT BAND
+       ========================================================================== */
+    .statement-band {
+      padding: 78px 0;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255, 179, 71, 0.14), transparent 48%),
+        radial-gradient(circle at 80% 70%, rgba(63, 208, 201, 0.14), transparent 48%),
+        var(--bg-elevated);
+      border-block: 1px solid var(--border);
+    }
+
+    .statement-quote {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 6vw, 4rem);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .statement-sub {
+      max-width: 620px;
+      margin-inline: auto;
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       10. WORK — FILTERABLE 25 VERTICAL 9:16 DEMO SLOTS
+       ========================================================================== */
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+
+    .filter-chip {
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--text);
+      border-color: var(--amber);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: var(--amber);
+      color: #120f2b;
+      border-color: var(--amber);
+      font-weight: 600;
+    }
+
+    .work-count {
+      font-size: 0.9rem;
+      color: var(--text-subtle);
+      margin-bottom: 18px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .work-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .work-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .reel-card {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      isolation: isolate;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease;
+    }
+
+    .reel-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .reel-card[hidden] {
+      display: none;
+    }
+
+    .reel-bokeh {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      filter: blur(22px);
+      opacity: 0.6;
+      z-index: -1;
+      top: 24%;
+      right: -24px;
+    }
+
+    .reel-cat {
+      align-self: flex-start;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 15, 43, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.76rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .reel-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .reel-slot {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .reel-ratio {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       11. LANGUAGES
+       ========================================================================== */
+    .lang-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lang-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    .lang-native {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .lang-en {
+      font-size: 0.85rem;
+      color: var(--text-subtle);
+    }
+
+    /* ==========================================================================
+       12. PRICING, MONTHLY PACKAGES, SPATIAL RATES & CALCULATOR
+       ========================================================================== */
+    .pricing-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.88rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .seg-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--amber);
+      color: #120f2b;
+      border-color: var(--amber);
+    }
+
+    .seg-btn.founding[aria-pressed="true"] {
+      background: var(--rose);
+      color: #ffffff;
+      border-color: var(--rose);
+    }
+
+    .market-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .pricing-subhead {
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      margin: 40px 0 18px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .price-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: var(--amber);
+      box-shadow: 0 18px 42px rgba(255, 179, 71, 0.14);
+      background: linear-gradient(180deg, rgba(255, 179, 71, 0.09), transparent 42%), var(--bg-elevated);
+    }
+
+    .price-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-amber-soft);
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .pill-tag.rose {
+      background: var(--accent-rose-soft);
+      color: var(--rose);
+    }
+
+    .price-amount-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .price-strike {
+      font-size: 1rem;
+      color: var(--text-subtle);
+      text-decoration: line-through;
+    }
+
+    .price-unit {
+      font-size: 0.88rem;
+      color: var(--text-subtle);
+    }
+
+    .price-scope {
+      font-size: 0.9rem;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    .price-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .price-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .price-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .price-footnote {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+    }
+
+    /* Spatial Pricing Panel */
+    .spatial-panel {
+      margin-top: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .spatial-panel {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .spatial-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .spatial-rates-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .rate-pill {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Interactive Calculator */
+    .calc-card {
+      margin-top: 38px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    @media (min-width: 900px) {
+      .calc-card {
+        grid-template-columns: 1.25fr 0.85fr;
+        padding: 30px;
+      }
+    }
+
+    .calc-fields {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .field-row.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .field select option {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .space-mode-box {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 14px;
+    }
+
+    .addons-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .addon-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .addon-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .calc-summary {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .calc-total-label {
+      font-size: 0.9rem;
+      color: var(--text-subtle);
+    }
+
+    .calc-total-value {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 2.65rem);
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.1;
+    }
+
+    .calc-advance-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .calc-advance-box strong {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--teal);
+    }
+
+    .calc-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Conditions & Founding 4 */
+    .terms-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .terms-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .terms-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .terms-card.founding-card {
+      border-color: rgba(255, 111, 145, 0.42);
+      background: linear-gradient(160deg, rgba(255, 111, 145, 0.09), transparent 45%), var(--bg-elevated);
+    }
+
+    .terms-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+
+    .terms-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .terms-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .terms-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+    }
+
+    .founding-card .terms-list li::before {
+      color: var(--rose);
+    }
+
+    /* ==========================================================================
+       13. PROCESS & FAQ
+       ========================================================================== */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .process-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-amber-soft);
+      color: var(--amber);
+      font-family: var(--font-display);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 840px;
+    }
+
+    .faq-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px 20px;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      color: var(--amber);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      padding-bottom: 18px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       14. CONTACT & FOOTER
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1.35fr 0.65fr;
+      }
+    }
+
+    .contact-form-card,
+    .contact-info-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      color: var(--teal);
+      min-height: 1.4em;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .contact-link-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease;
+    }
+
+    .contact-link-item:hover {
+      border-color: var(--amber);
+    }
+
+    .contact-link-item span {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+
+    .contact-link-item strong {
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 44px;
+      color: var(--text-subtle);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       15. REDUCED MOTION SUPPORT
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .bokeh-orb,
+      .hero-headline,
+      .led-screen::before {
+        animation: none !important;
+      }
+      .hero-headline {
+        filter: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION (Exact order: Work, Services, Process, Pricing, CTA)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <!-- REPLACE: Swap the inline SVG logo below with your custom Bokehbox Studios logo image if desired -->
+      <a class="brand" href="#top" aria-label="Bokehbox Studios home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#1c1740" stroke="rgba(255,255,255,0.22)" />
+          <circle cx="15" cy="16" r="8" fill="#ffb347" fill-opacity="0.88" />
+          <circle cx="25" cy="17" r="7" fill="#ff6f91" fill-opacity="0.82" />
+          <circle cx="20" cy="25" r="7" fill="#3fd0c9" fill-opacity="0.82" />
+        </svg>
+        <span>Bokehbox Studios</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-item" href="#work">Work</a>
+        <a class="nav-item" href="#services">Services</a>
+        <a class="nav-item" href="#process">Process</a>
+        <a class="nav-item" href="#pricing">Pricing</a>
+        <a class="btn btn-primary btn-sm" href="#contact">Start a project &#8599;</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Toggle navigation menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-list">
+      <a class="nav-item" href="#work">Work</a>
+      <a class="nav-item" href="#services">Services</a>
+      <a class="nav-item" href="#process">Process</a>
+      <a class="nav-item" href="#pricing">Pricing</a>
+      <a class="btn btn-primary" href="#contact">Start a project &#8599;</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero" id="top">
+      <div class="bokeh-stage" aria-hidden="true">
+        <div class="bokeh-orb orb-1"></div>
+        <div class="bokeh-orb orb-2"></div>
+        <div class="bokeh-orb orb-3"></div>
+        <div class="bokeh-orb orb-4"></div>
+        <div class="bokeh-orb orb-5"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-headline">
+            Small screen. <span class="accent-word">Big impact.</span>
+          </h1>
+          <p class="hero-sub">
+            AI-assisted films, ads, songs and visuals for brands across the globe, in your language.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">1. Explore our work</a>
+            <a class="btn btn-secondary" href="#contact">2. Tell us your work</a>
+          </div>
+        </div>
+
+        <!-- REPLACE: Swap these LED screens with your showroom photo or embedded reel video -->
+        <div class="showroom-wrap" aria-label="LED showroom preview strip">
+          <div class="led-strip">
+            <div class="led-screen led-1">
+              <span class="led-tag">Main reel · 16:9</span>
+              <div>
+                <div class="led-label">Showroom spotlight</div>
+                <div class="led-sub">Brand commercials, films &amp; spatial walkthroughs</div>
+              </div>
+            </div>
+            <div class="led-screen led-2">
+              <span class="led-tag">Ad screen · 02</span>
+              <div>
+                <div class="led-label">Product &amp; UGC</div>
+                <div class="led-sub">Built for mobile feeds</div>
+              </div>
+            </div>
+            <div class="led-screen led-3">
+              <span class="led-tag">Ad screen · 03</span>
+              <div>
+                <div class="led-label">Architecture &amp; interiors</div>
+                <div class="led-sub">Spaces brought into focus</div>
+              </div>
+            </div>
+          </div>
+          <p class="showroom-caption">Replace with your own showroom photo or reel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CORE PRACTICE — ARCHITECTURE & INTERIOR DESIGN
+         ====================================================================== -->
+    <section id="core-practice">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow amber">Core practice · Licensed COA leadership</span>
+          <h2 class="section-title">Architecture and interior design, engineered from blueprint to film</h2>
+          <p class="section-lead">
+            Led directly by licensed architect Ar. Karmukilan K (COA Reg. CA/2026/200255), our spatial practice combines Building Information Modelling, parametric geometry, production-ready interior detailing, and photorealistic architectural cinema.
+          </p>
+        </div>
+
+        <div class="core-grid">
+          <article class="core-card arch">
+            <div class="core-header">
+              <h3>Architecture</h3>
+              <span class="core-badge">Core practice · COA CA/2026/200255</span>
+            </div>
+
+            <!-- REPLACE: Embed your Architecture flagship showreel video here -->
+            <div class="demo-slot-16x9" style="background: linear-gradient(135deg, #2b1d52, #5e3447, #1c1740);">
+              <span class="slot-bokeh" style="background: #ffb347;"></span>
+              <span class="play-dot" aria-hidden="true">&#9654;</span>
+              <span class="demo-slot-title">Demo slot · Architecture showreel</span>
+              <span class="demo-slot-hint">16:9 · BIM models, parametric facades &amp; walkthroughs</span>
+            </div>
+
+            <p class="service-desc">
+              End-to-end architectural design for residential villas, apartments, commercial buildings, and hospitality spaces—balancing climate response, constructability, and striking visual form.
+            </p>
+            <ul class="core-list">
+              <li>Concept planning, site zoning, and functional floor plans tailored to climate and lifestyle.</li>
+              <li>Building Information Modelling (BIM) workflows for clash-free coordination, accurate schedules, and BOQs.</li>
+              <li>Parametric facade studies, custom shading envelopes, and computational architectural geometry.</li>
+              <li>Working drawings, elevation details, structural/MEP coordination, and approval drawing sets.</li>
+              <li>Photorealistic exterior renders, 3D walkthroughs, and AI-assisted launch films for developers.</li>
+            </ul>
+            <div class="core-footer">
+              <span class="service-note" style="border:0; padding:0; margin:0;">Per sq ft or % of project value</span>
+              <a class="btn btn-secondary btn-sm" href="#calculator" data-select-service="architecture">Estimate architecture &#8599;</a>
+            </div>
+          </article>
+
+          <article class="core-card interior">
+            <div class="core-header">
+              <h3>Interior design</h3>
+              <span class="core-badge teal">Core practice · Livspace-grade detailing</span>
+            </div>
+
+            <!-- REPLACE: Embed your Interior Design flagship showreel video here -->
+            <div class="demo-slot-16x9" style="background: linear-gradient(135deg, #16374b, #2c2463, #1c1740);">
+              <span class="slot-bokeh" style="background: #3fd0c9;"></span>
+              <span class="play-dot" aria-hidden="true">&#9654;</span>
+              <span class="demo-slot-title">Demo slot · Interior design showreel</span>
+              <span class="demo-slot-hint">16:9 · Bespoke interiors, lighting &amp; material stories</span>
+            </div>
+
+            <p class="service-desc">
+              Turnkey-ready interior environments for homes, retail showrooms, studios, and offices—crafted with precise millwork documentation, tactile palettes, and cinematic walkthroughs before site work begins.
+            </p>
+            <ul class="core-list">
+              <li>Spatial flow planning, ergonomic furniture layouts, and residential or commercial zoning.</li>
+              <li>Curated material boards, finishes, lighting layers, false ceiling plans, and electrical layouts.</li>
+              <li>Modular kitchen, wardrobe, and bespoke joinery production drawings built for clean site execution.</li>
+              <li>Budget-aligned BOQs, vendor specification sheets, and execution quality checkpoints.</li>
+              <li>Photorealistic interior renders and vertical 9:16 transformation reels for launches and portfolios.</li>
+            </ul>
+            <div class="core-footer">
+              <span class="service-note" style="border:0; padding:0; margin:0;">Per sq ft or % of project value</span>
+              <a class="btn btn-secondary btn-sm" href="#calculator" data-select-service="interior">Estimate interiors &#8599;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SERVICES (11 CARDS)
+         ====================================================================== -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">What we create</span>
+          <h2 class="section-title">Eleven creative and spatial services under one roof</h2>
+          <p class="section-lead">
+            Every deliverable combines AI-assisted speed with professional studio direction, finishing, and architectural precision.
+          </p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Populated cleanly via JS so all 11 cards remain structured and easy to swap with real video embeds -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT BOKEHBOX STUDIOS & AR. KARMUKILAN K
+         ====================================================================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow rose">About the studio and founder</span>
+          <h2 class="section-title">Bokehbox Studios &amp; Ar. Karmukilan K</h2>
+          <p class="section-lead">
+            Where architectural precision meets AI-assisted filmmaking—built to help brands, developers, and creators command attention on every screen.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-panel">
+            <div class="coa-pill">
+              <span>Licensed Architect · Council of Architecture, India · Reg. no. CA/2026/200255</span>
+            </div>
+
+            <div class="about-story">
+              <p>
+                <strong>Bokehbox Studios</strong> is an AI-assisted video production, creative agency, and architectural design studio founded by <strong>Ar. Karmukilan K</strong>. Named after bokeh—the soft, out-of-focus light circles formed by a camera lens—the studio exists to strip away visual noise and pull what matters into sharp focus.
+              </p>
+              <p>
+                Unlike traditional agencies that treat spaces and stories separately, Bokehbox Studios bridges both worlds. Whether designing a residential villa with BIM accuracy, detailing a luxury interior, or directing a multilingual commercial ad and film, every frame and floor plan is guided by an architect's eye for proportion, light, and clarity.
+              </p>
+            </div>
+
+            <h3 style="font-size: 1.2rem; margin-bottom: 14px;">Education and professional credentials</h3>
+            <div class="credentials-grid">
+              <div class="cred-card wide">
+                <div class="cred-title">Bachelor of Architecture (B.Arch)</div>
+                <div class="cred-org">Prime College of Architecture and Planning (Affiliated to Anna University)</div>
+              </div>
+              <div class="cred-card">
+                <div class="cred-title">Building Information Modelling (BIM)</div>
+                <div class="cred-org">Novatr</div>
+              </div>
+              <div class="cred-card">
+                <div class="cred-title">Parametric Architecture</div>
+                <div class="cred-org">Kaarwan</div>
+              </div>
+              <div class="cred-card">
+                <div class="cred-title">Interior Design Professional Course</div>
+                <div class="cred-org">Tor Interior Design (Sponsored by Livspace)</div>
+              </div>
+              <div class="cred-card">
+                <div class="cred-title">AI Filmmaking</div>
+                <div class="cred-org">Videopreneurs.com</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="founder-card">
+            <!-- REPLACE: Replace this placeholder with your portrait photo -->
+            <div class="portrait-slot">
+              <div class="portrait-overlay">
+                <strong style="display:block; font-family: var(--font-display); font-size: 1.15rem;">Ar. Karmukilan K</strong>
+                <span style="font-size: 0.85rem; opacity: 0.88;">Founder &amp; Creative Director · Replace with portrait photo</span>
+              </div>
+            </div>
+
+            <div class="founder-stats">
+              <div class="stat-box">
+                <strong>CA/2026/200255</strong>
+                <span>COA Architect registration</span>
+              </div>
+              <div class="stat-box">
+                <strong>17+ languages</strong>
+                <span>Global ad &amp; film delivery</span>
+              </div>
+              <div class="stat-box">
+                <strong>BIM + Parametric</strong>
+                <span>Core architectural workflow</span>
+              </div>
+              <div class="stat-box">
+                <strong>AI + Pro suite</strong>
+                <span>Cinema, ads &amp; visual design</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STATEMENT SECTION
+         ====================================================================== -->
+    <section class="statement-band" aria-label="Studio statement">
+      <div class="container">
+        <p class="statement-quote">Small screen, big impact.</p>
+        <p class="statement-sub">
+          Most people watch on a phone—in a few scrolling seconds between errands. We craft every hook, light flare, and frame to stop thumbs and build memory on the screen that matters most.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         WORK SECTION (25 VERTICAL 9:16 SLOTS ACROSS 10 CATEGORIES)
+         ====================================================================== -->
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Portfolio showcase</span>
+          <h2 class="section-title">Browse our work by category</h2>
+          <p class="section-lead">
+            Twenty-five vertical 9:16 demo slots spanning ten industries—ready to replace with your finished reels and ads.
+          </p>
+        </div>
+
+        <div class="chip-bar" id="workFilterBar" role="group" aria-label="Filter work by category"></div>
+        <p class="work-count" id="workCount" aria-live="polite"></p>
+        <div class="work-grid" id="workGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LANGUAGES SECTION
+         ====================================================================== -->
+    <section id="languages">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow teal">Global reach, local voice</span>
+          <h2 class="section-title">Speak in your viewer's language</h2>
+          <p class="section-lead">
+            From regional Indian markets to international campaigns, we script, voice, and localize films and ads so your message lands naturally.
+          </p>
+        </div>
+
+        <div class="lang-grid" id="langGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PRICING, MONTHLY PACKAGES, SPATIAL FEES & INTERACTIVE CALCULATOR
+         ====================================================================== -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow amber">Transparent pricing</span>
+          <h2 class="section-title">Clear scopes for single projects, monthly campaigns, and spaces</h2>
+          <p class="section-lead">
+            Switch markets or toggle the Founding 4 recurring offer to see live pricing across cards and the quote calculator.
+          </p>
+        </div>
+
+        <div class="pricing-controls">
+          <div class="control-group" role="group" aria-label="Select currency and market">
+            <span class="control-label">Market:</span>
+            <button type="button" class="seg-btn" data-currency="INR" aria-pressed="true">India (INR ₹)</button>
+            <button type="button" class="seg-btn" data-currency="USD" aria-pressed="false">USA (USD $)</button>
+            <button type="button" class="seg-btn" data-currency="GBP" aria-pressed="false">UK (GBP £)</button>
+            <button type="button" class="seg-btn" data-currency="EUR" aria-pressed="false">Europe (EUR €)</button>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Select pricing option">
+            <span class="control-label">Option:</span>
+            <button type="button" class="seg-btn" data-tier="standard" aria-pressed="true">Standard pricing</button>
+            <button type="button" class="seg-btn founding" data-tier="founding" aria-pressed="false">Founding 4 offer</button>
+          </div>
+        </div>
+
+        <p class="market-note" id="marketNote">
+          Prices are fixed per market, not currency conversions. Founding 4 discounts apply to monthly video campaigns only.
+        </p>
+
+        <!-- Single Project Price Cards -->
+        <h3 class="pricing-subhead" style="margin-top: 8px;">Single project packages</h3>
+        <div class="pricing-grid" id="singlePricingGrid"></div>
+
+        <!-- Monthly Video Campaigns -->
+        <h3 class="pricing-subhead">Monthly video campaigns</h3>
+        <p class="section-lead" style="margin-bottom: 18px;">
+          Recurring monthly production of 5, 10, or 15 videos with agreed creative direction and format mix. Founding 4 pricing applies here.
+        </p>
+        <div class="pricing-grid" id="monthlyPricingGrid"></div>
+
+        <!-- Architecture & Interior Design Pricing -->
+        <h3 class="pricing-subhead">Architecture and interior design pricing</h3>
+        <div class="spatial-panel" id="spatialPricingPanel">
+          <div class="spatial-box">
+            <div class="price-top">
+              <h4 style="font-size: 1.2rem;">Architecture</h4>
+              <span class="pill-tag">Core practice</span>
+            </div>
+            <p class="service-desc">
+              Priced per square foot of built-up area, or as a percentage of estimated project construction value—covering concept, BIM coordination, parametric facade design, working drawings, and visual presentation.
+            </p>
+            <div class="spatial-rates-row" id="archRatePills"></div>
+            <p class="price-footnote" style="border:0; padding:0;">
+              Editable baseline constants in <code>SPACE_RATES</code> inside the page script. Final fee depends on site complexity and deliverables.
+            </p>
+          </div>
+
+          <div class="spatial-box">
+            <div class="price-top">
+              <h4 style="font-size: 1.2rem;">Interior design</h4>
+              <span class="pill-tag" style="background: var(--accent-teal-soft); color: var(--teal);">Core practice</span>
+            </div>
+            <p class="service-desc">
+              Priced per square foot of carpet/design area, or as a percentage of turnkey interior value—covering layout planning, material boards, modular and custom joinery drawings, lighting, and 3D renders.
+            </p>
+            <div class="spatial-rates-row" id="interiorRatePills"></div>
+            <p class="price-footnote" style="border:0; padding:0;">
+              Editable baseline constants in <code>SPACE_RATES</code> inside the page script. Final fee depends on finish tier and site scope.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Pricing Calculator -->
+        <div class="calc-card" id="calculator" aria-labelledby="calcHeading">
+          <div>
+            <span class="section-eyebrow">Live estimator</span>
+            <h3 id="calcHeading" style="font-size: 1.55rem; margin-bottom: 8px;">Interactive pricing calculator</h3>
+            <p class="section-lead" style="font-size: 0.96rem; margin-bottom: 20px;">
+              Estimate your project total, 40% advance, and optional add-ons in seconds.
+            </p>
+
+            <div class="calc-fields">
+              <div class="field-row two">
+                <div class="field">
+                  <label for="calcService">Service or package</label>
+                  <select id="calcService"></select>
+                </div>
+                <div class="field">
+                  <label for="calcCurrency">Market / currency</label>
+                  <select id="calcCurrency">
+                    <option value="INR">India (INR ₹)</option>
+                    <option value="USD">USA (USD $)</option>
+                    <option value="GBP">UK (GBP £)</option>
+                    <option value="EUR">Europe (EUR €)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Standard quantity input -->
+              <div class="field" id="qtyFieldWrap">
+                <label for="calcQty" id="calcQtyLabel">Quantity (videos / projects / months)</label>
+                <input type="number" id="calcQty" min="1" max="100" value="1" />
+              </div>
+
+              <!-- Architecture / Interior design mode switch -->
+              <div class="space-mode-box" id="spaceModeWrap" hidden>
+                <div class="control-group" role="group" aria-label="Spatial pricing mode">
+                  <span class="control-label">Pricing method:</span>
+                  <button type="button" class="seg-btn" id="modeSqftBtn" data-space-mode="sqft" aria-pressed="true">Area × rate per sq ft</button>
+                  <button type="button" class="seg-btn" id="modePctBtn" data-space-mode="pct" aria-pressed="false">% of project value</button>
+                </div>
+
+                <div class="field" id="spaceAreaWrap">
+                  <label for="calcArea">Built-up or interior area (sq ft)</label>
+                  <input type="number" id="calcArea" min="100" step="50" value="1500" />
+                </div>
+
+                <div class="field" id="spaceValueWrap" hidden>
+                  <label for="calcProjectValue" id="calcProjectValueLabel">Estimated total project value (INR ₹)</label>
+                  <input type="number" id="calcProjectValue" min="100000" step="50000" value="2500000" />
+                </div>
+              </div>
+
+              <!-- Add-ons -->
+              <div class="addons-group">
+                <span class="control-label">Optional add-ons:</span>
+                <label class="addon-check">
+                  <input type="checkbox" id="addonRush" />
+                  <span>Rush delivery (+25%)</span>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" id="addonRevision" />
+                  <span>Extra revision round (+10%)</span>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" id="addonRaw" />
+                  <span>Raw project files (+20%)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary" aria-live="polite">
+            <span class="calc-total-label">Estimated total</span>
+            <div class="calc-total-value" id="calcTotalDisplay">₹5,000</div>
+
+            <div class="calc-advance-box">
+              <span>40% advance to start</span>
+              <strong id="calcAdvanceDisplay">₹2,000</strong>
+            </div>
+
+            <p class="calc-note" id="calcNote"></p>
+
+            <button type="button" class="btn btn-primary" id="calcQuoteBtn" style="margin-top: auto; width: 100%;">
+              Request a quote &#8599;
+            </button>
+          </div>
+        </div>
+
+        <!-- Payment Conditions & Founding 4 Offer -->
+        <div class="terms-grid">
+          <div class="terms-card">
+            <h3>Payment and project conditions</h3>
+            <ul class="terms-list">
+              <li>40% advance payment to start a project.</li>
+              <li>Balance follows the agreed payment milestones.</li>
+              <li>Delivery time depends on project scope.</li>
+              <li>Standard revisions are limited to the rounds listed.</li>
+              <li>Extra requirements are quoted separately.</li>
+              <li>Monthly packages follow an agreed production schedule.</li>
+              <li>Commercial use is included after full payment: organic social, paid advertising, website and e-commerce.</li>
+              <li>Rush delivery +25%. Extra revision round 10% of project price. Raw project files +20%. Exclusive copyright ownership: custom quote.</li>
+            </ul>
+          </div>
+
+          <div class="terms-card founding-card">
+            <h3>Founding 4 offer</h3>
+            <ul class="terms-list">
+              <li>For the first four qualifying recurring clients across India, USA, UK, and Europe.</li>
+              <li>Applies to monthly packages only, not single projects.</li>
+              <li>India: 10% off all monthly packages. USA, UK, Europe: 5% off Starter and Growth, 10% off Scale.</li>
+              <li>Price locked for 12 months, subject to agreed package and scope.</li>
+              <li>Additional services are quoted separately.</li>
+              <li>Cancelling or terminating ends the founding benefit.</li>
+              <li>After 12 months, renewal follows the then-current pricing, shared with the client before renewal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PROCESS SECTION
+         ====================================================================== -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">How we work</span>
+          <h2 class="section-title">Clear process. Better creative.</h2>
+          <p class="section-lead">
+            Four focused stages that keep every campaign, film, and spatial design moving smoothly from brief to launch.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>Brief and direction</h3>
+            <p>Share the product, audience, objective, references, and deliverables so we align on goals from day one.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>Concept and production</h3>
+            <p>We shape the hook, visual approach, and production plan before creating each scene, render, or edit.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>Review and refine</h3>
+            <p>Review the draft and share consolidated feedback within the agreed scope so revisions stay sharp and fast.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">4</span>
+            <h3>Deliver and deploy</h3>
+            <p>Receive approved exports in the agreed formats, ready to publish across social, paid ads, web, or print.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FAQ SECTION
+         ====================================================================== -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Questions answered</span>
+          <h2 class="section-title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What does a consolidated revision round mean?</summary>
+            <div class="faq-body">
+              A consolidated revision round means all stakeholders review the draft together and send one combined list of timestamped changes. This avoids conflicting edits and keeps turnaround fast and predictable.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can the finished videos be used for paid advertising?</summary>
+            <div class="faq-body">
+              Yes. Once full payment is completed, commercial usage rights are included for organic social media, paid performance ads, your website, and e-commerce product listings. Exclusive copyright ownership can be added on a custom quote.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which languages do you support for voice-over and scripting?</summary>
+            <div class="faq-body">
+              We produce in 17 core languages—Tamil, Malayalam, Telugu, Kannada, Hindi, English, Marathi, Bengali, Urdu, Gujarati, Spanish, French, German, Polish, Romanian, Mandarin, and Cantonese—and can accommodate additional languages on request.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How long does a project take to deliver?</summary>
+            <div class="faq-body">
+              Delivery time depends on project scope, revision turnaround, and language localization. Short-form ads and social reels are typically delivered in days, while multi-minute films, video songs, and architectural or interior design packages follow an agreed milestone schedule. Rush delivery is available at +25%.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are architectural and interior design projects handled by a licensed architect?</summary>
+            <div class="faq-body">
+              Yes. All architecture and interior design commissions are led by Ar. Karmukilan K, a licensed architect registered with the Council of Architecture (Reg. no. CA/2026/200255), trained in BIM, parametric architecture, and turnkey interior detailing.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow rose">Start a conversation</span>
+          <h2 class="section-title">Have a project in mind? Let's make something matter.</h2>
+          <p class="section-lead">
+            Tell us what you are building—an ad campaign, a film, a monthly content engine, or an architectural space—and we will prepare your enquiry ready to send.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-form-card">
+            <form class="contact-form" id="enquiryForm" novalidate>
+              <div class="field-row two">
+                <div class="field">
+                  <label for="cName">Name *</label>
+                  <input type="text" id="cName" name="name" required autocomplete="name" placeholder="Your full name" />
+                </div>
+                <div class="field">
+                  <label for="cEmail">Work email *</label>
+                  <input type="email" id="cEmail" name="email" required autocomplete="email" placeholder="you@company.com" />
+                </div>
+              </div>
+
+              <div class="field-row two">
+                <div class="field">
+                  <label for="cBrand">Brand / company</label>
+                  <input type="text" id="cBrand" name="brand" autocomplete="organization" placeholder="Brand or studio name" />
+                </div>
+                <div class="field">
+                  <label for="cMarket">Market</label>
+                  <select id="cMarket" name="market">
+                    <option value="India">India</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row two">
+                <div class="field">
+                  <label for="cService">Service needed *</label>
+                  <select id="cService" name="service" required></select>
+                </div>
+                <div class="field">
+                  <label for="cLanguage">Video language</label>
+                  <select id="cLanguage" name="language"></select>
+                </div>
+              </div>
+
+              <div class="field-row two">
+                <div class="field">
+                  <label for="cQty">Number of videos (or area / scope)</label>
+                  <input type="text" id="cQty" name="quantity" placeholder="e.g. 5 videos, 1 film, or 2,000 sq ft" />
+                </div>
+                <div class="field">
+                  <label for="cBudget">Estimated budget</label>
+                  <input type="text" id="cBudget" name="budget" placeholder="e.g. ₹29,999 / Quote on request" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cBrief">Project brief *</label>
+                <textarea id="cBrief" name="brief" rows="4" required placeholder="Share your product, site/space details, goal, references, and target timeline."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Prepare enquiry &#8599;</button>
+                <button type="button" class="btn btn-secondary" id="copyEnquiryBtn">Copy enquiry text</button>
+              </div>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="contact-info-card">
+            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Direct studio channels</h3>
+            <p class="service-desc">
+              Prefer reaching out directly? Replace the placeholder social links below in <code>CONTACT_CONFIG</code>.
+            </p>
+            <div class="contact-links" id="contactLinks"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Bokehbox Studios · Small screen. Big impact.</span>
+      <span>Founded by Ar. Karmukilan K · COA Reg. CA/2026/200255</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INLINE JAVASCRIPT — EDITABLE CONFIGS, INTERACTIVITY & CALCULATOR
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       EDITABLE STUDIO CONFIGURATION (Replace placeholders right here)
+       ======================================================================== */
+
+    // 1. Contact & social links (Replace placeholder URLs with your real profiles)
+    const CONTACT_CONFIG = {
+      email: "karmukilanarchitect@gmail.com",
+      instagramLabel: "@bokehboxstudios (replace link)",
+      instagramUrl: "https://instagram.com/your-handle",
+      linkedinLabel: "Bokehbox Studios (replace link)",
+      linkedinUrl: "https://linkedin.com/company/your-company",
+      youtubeLabel: "Bokehbox Studios (replace link)",
+      youtubeUrl: "https://youtube.com/@your-channel"
+    };
+
+    // 2. Fixed-per-market pricing for international markets (null = "Quote on request")
+    // Fill in numbers whenever you are ready; these are NOT automatic currency conversions.
+    const ALT_PRICES = {
+      USD: {
+        ai_commercial: null,
+        ugc_video: null,
+        film_60s: null,
+        film_short_20m: null,
+        film_feature: null,
+        yt_ig_short: null,
+        yt_ig_long: null,
+        real_estate_ad: null,
+        audio_song: null,
+        design_pack: null,
+        microdrama: null,
+        video_song_p1: null,
+        video_song_p2: null,
+        video_song_p3: null,
+        monthly_starter: null,
+        monthly_growth: null,
+        monthly_scale: null
+      },
+      GBP: {
+        ai_commercial: null,
+        ugc_video: null,
+        film_60s: null,
+        film_short_20m: null,
+        film_feature: null,
+        yt_ig_short: null,
+        yt_ig_long: null,
+        real_estate_ad: null,
+        audio_song: null,
+        design_pack: null,
+        microdrama: null,
+        video_song_p1: null,
+        video_song_p2: null,
+        video_song_p3: null,
+        monthly_starter: null,
+        monthly_growth: null,
+        monthly_scale: null
+      },
+      EUR: {
+        ai_commercial: null,
+        ugc_video: null,
+        film_60s: null,
+        film_short_20m: null,
+        film_feature: null,
+        yt_ig_short: null,
+        yt_ig_long: null,
+        real_estate_ad: null,
+        audio_song: null,
+        design_pack: null,
+        microdrama: null,
+        video_song_p1: null,
+        video_song_p2: null,
+        video_song_p3: null,
+        monthly_starter: null,
+        monthly_growth: null,
+        monthly_scale: null
+      }
+    };
+
+    // 3. Editable Architecture & Interior Design baseline rates
+    // Update perSqFt (in INR; international markets default to null -> Quote on request) and pctOfValue (%)
+    const SPACE_RATES = {
+      architecture: {
+        perSqFt: { INR: 85, USD: null, GBP: null, EUR: null },
+        pctOfValue: 7 // % of total estimated project value
+      },
+      interior: {
+        perSqFt: { INR: 120, USD: null, GBP: null, EUR: null },
+        pctOfValue: 10 // % of total estimated project value
+      }
+    };
+
+    /* ========================================================================
+       DATA DEFINITIONS
+       ======================================================================== */
+    const CURRENCY_META = {
+      INR: { symbol: "₹", locale: "en-IN", marketName: "India" },
+      USD: { symbol: "$", locale: "en-US", marketName: "United States" },
+      GBP: { symbol: "£", locale: "en-GB", marketName: "United Kingdom" },
+      EUR: { symbol: "€", locale: "de-DE", marketName: "Europe" }
+    };
+
+    const SERVICES_DATA = [
+      {
+        num: "01",
+        title: "Films",
+        desc: "Concept-to-screen brand films, 60-second launch spots, 20-minute short films, and feature-length cinema.",
+        grad: "linear-gradient(135deg, #2b1a59, #ff6f91 120%)",
+        orb: "#ffb347"
+      },
+      {
+        num: "02",
+        title: "Brand commercial ads",
+        desc: "Scroll-stopping product stories crafted for mobile feeds, performance ads, and brand campaigns.",
+        grad: "linear-gradient(135deg, #251b54, #ffb347 130%)",
+        orb: "#ff6f91"
+      },
+      {
+        num: "03",
+        title: "Real estate commercial ads",
+        desc: "High-converting property showcases, lifestyle walkthroughs, and launch ads for builders and brokers.",
+        grad: "linear-gradient(135deg, #16334a, #3fd0c9 135%)",
+        orb: "#ffb347"
+      },
+      {
+        num: "04",
+        title: "Interior design",
+        desc: "Core practice: spatial planning, material curation, modular & bespoke joinery drawings, lighting layouts, BOQs, and photorealistic 3D walkthroughs.",
+        grad: "linear-gradient(135deg, #143d4d, #2b2063 85%)",
+        orb: "#3fd0c9",
+        core: true
+      },
+      {
+        num: "05",
+        title: "Video songs",
+        desc: "Full 4 to 5 minute cinematic music videos across three production tiers with mood-driven visual storytelling.",
+        grad: "linear-gradient(135deg, #431d4f, #ff6f91 120%)",
+        orb: "#3fd0c9"
+      },
+      {
+        num: "06",
+        title: "Audio songs",
+        desc: "Original brand jingles, theme tracks, and studio-finished songs tailored to your audience and language.",
+        grad: "linear-gradient(135deg, #1f2459, #3fd0c9 135%)",
+        orb: "#ffb347"
+      },
+      {
+        num: "07",
+        title: "UGC avatar videos",
+        desc: "Creator-style product demos with tailored scripts, alternate hooks, voice-overs, and AI presenters.",
+        grad: "linear-gradient(135deg, #3c1e52, #ffb347 140%)",
+        orb: "#ff6f91"
+      },
+      {
+        num: "08",
+        title: "Architecture",
+        desc: "Core practice led by Ar. Karmukilan K (CA/2026/200255): concept design, BIM coordination, parametric facades, approval drawings, and exterior cinema.",
+        grad: "linear-gradient(135deg, #332054, #87474e 120%)",
+        orb: "#ffb347",
+        core: true
+      },
+      {
+        num: "09",
+        title: "Microdramas",
+        desc: "Hook-driven vertical episodic stories engineered for high retention and bingeable mobile viewing.",
+        grad: "linear-gradient(135deg, #271a54, #ff6f91 130%)",
+        orb: "#3fd0c9"
+      },
+      {
+        num: "10",
+        title: "YouTube and Instagram video creation",
+        desc: "Platform-native reels, shorts, and 10 to 15 minute long-form episodes formatted for audience growth.",
+        grad: "linear-gradient(135deg, #1b2d59, #ff6f91 135%)",
+        orb: "#ffb347"
+      },
+      {
+        num: "11",
+        title: "Photos, banners, logos, illustrations and visual design",
+        desc: "Cohesive brand identities, studio thumbnails, campaign banners, product visuals, and custom artwork.",
+        grad: "linear-gradient(135deg, #1d2c4f, #3fd0c9 125%)",
+        orb: "#ff6f91"
+      }
+    ];
+
+    // 10 work categories & 25 evenly spread 9:16 vertical slots (5 categories x 3 + 5 categories x 2 = 25)
+    const WORK_CATEGORIES = [
+      "Brand advertisement",
+      "Technology & finance",
+      "Travel",
+      "Food beverage & nutrition",
+      "Fashion beauty & lifestyle",
+      "Real estate",
+      "Health & wellness",
+      "Education",
+      "Automobile",
+      "Entertainment & music"
+    ];
+
+    const WORK_GRADIENTS = [
+      ["linear-gradient(160deg, #2d1b63, #ff6f91)", "#ffb347"],
+      ["linear-gradient(160deg, #12364d, #3fd0c9)", "#ffb347"],
+      ["linear-gradient(160deg, #421f4d, #ffb347)", "#ff6f91"],
+      ["linear-gradient(160deg, #1c2459, #d95284)", "#3fd0c9"],
+      ["linear-gradient(160deg, #1b3a4b, #6f42c1)", "#ffb347"],
+      ["linear-gradient(160deg, #3b1e54, #3fd0c9)", "#ff6f91"],
+      ["linear-gradient(160deg, #23194f, #ff8f5c)", "#3fd0c9"],
+      ["linear-gradient(160deg, #153447, #ff6f91)", "#ffb347"],
+      ["linear-gradient(160deg, #2b1d52, #3fd0c9)", "#ffb347"],
+      ["linear-gradient(160deg, #471c4a, #ffb347)", "#3fd0c9"]
+    ];
+
+    // Distribution: 3 slots for indices 0,1,4,5,9 and 2 slots for indices 2,3,6,7,8 -> 25 total
+    const WORK_SLOTS = [];
+    {
+      const counts = [3, 3, 2, 2, 3, 3, 2, 2, 2, 3];
+      let slotCounter = 1;
+      WORK_CATEGORIES.forEach((cat, idx) => {
+        for (let k = 0; k < counts[idx]; k++) {
+          const palette = WORK_GRADIENTS[(idx + k) % WORK_GRADIENTS.length];
+          WORK_SLOTS.push({
+            id: slotCounter,
+            category: cat,
+            grad: palette[0],
+            orb: palette[1]
+          });
+          slotCounter++;
+        }
+      });
+    }
+
+    const LANGUAGES_DATA = [
+      { native: "தமிழ்", en: "Tamil" },
+      { native: "മലയാളം", en: "Malayalam" },
+      { native: "తెలుగు", en: "Telugu" },
+      { native: "ಕನ್ನಡ", en: "Kannada" },
+      { native: "हिन्दी", en: "Hindi" },
+      { native: "English", en: "English" },
+      { native: "मराठी", en: "Marathi" },
+      { native: "বাংলা", en: "Bengali" },
+      { native: "اردو", en: "Urdu" },
+      { native: "ગુજરાતી", en: "Gujarati" },
+      { native: "Español", en: "Spanish" },
+      { native: "Français", en: "French" },
+      { native: "Deutsch", en: "German" },
+      { native: "Polski", en: "Polish" },
+      { native: "Română", en: "Romanian" },
+      { native: "普通话", en: "Mandarin" },
+      { native: "粵語", en: "Cantonese" }
+    ];
+
+    // Single project pricing definitions (INR baseline)
+    const SINGLE_PACKAGES = [
+      {
+        key: "ai_commercial",
+        name: "AI product commercial",
+        inr: 5000,
+        unit: "per video",
+        scope: "Up to 15s · 2 consolidated revision rounds",
+        featured: true,
+        badge: "Most popular",
+        items: [
+          "Product-focused advertising concept",
+          "Creative visual direction",
+          "AI-assisted video production",
+          "Product-focused storytelling",
+          "Background music and sound design",
+          "Professional editing",
+          "9:16 and 16:9 exports"
+        ]
+      },
+      {
+        key: "ugc_video",
+        name: "UGC-style videos",
+        inr: 4500,
+        unit: "per project",
+        scope: "Up to 20s · 2 consolidated rounds",
+        items: [
+          "Advertising concept & one script",
+          "One alternate opening hook",
+          "AI-generated presenter where appropriate",
+          "Product demonstration",
+          "Voice-over where in agreed scope",
+          "Editing and sound design"
+        ]
+      },
+      {
+        key: "film_60s",
+        name: "Films",
+        inr: 10999,
+        unit: "per video or project",
+        scope: "Up to 60s · 1080p · 2 consolidated rounds",
+        items: [
+          "Campaign concept development & creative direction",
+          "Storyboard (approval before full production)",
+          "Cinematic visual production & editing",
+          "Two cut-down versions included",
+          "20-minute short film: ₹1,00,000",
+          "2 to 3 hour movie: ₹12,00,000"
+        ],
+        footnote: "All film prices include GST."
+      },
+      {
+        key: "yt_ig_short",
+        name: "YouTube and Instagram videos",
+        inr: 2500,
+        unit: "per video or project",
+        scope: "Up to 60s · 1 consolidated round",
+        items: [
+          "Short-form creative concept",
+          "Platform-specific formatting",
+          "Visual production and editing",
+          "One platform format export",
+          "Long-form (10 to 15 minutes): ₹5,000"
+        ]
+      },
+      {
+        key: "real_estate_ad",
+        name: "Real estate commercial ads",
+        inr: 5000,
+        unit: "per video",
+        scope: "Same scope and price as brand ads",
+        items: [
+          "Property-focused ad concept & direction",
+          "AI-assisted architectural & lifestyle visuals",
+          "Background music, sound design & editing",
+          "9:16 and 16:9 exports · 2 consolidated rounds"
+        ]
+      },
+      {
+        key: "audio_song",
+        name: "Audio songs",
+        inr: 5000,
+        unit: "per song",
+        scope: "Original production & mastering",
+        items: [
+          "Custom composition & vocal direction",
+          "Brand or campaign-aligned lyrics",
+          "Clean mix and ready-to-use audio masters"
+        ]
+      },
+      {
+        key: "design_pack",
+        name: "Photos, banners, logos and design",
+        inr: 2500,
+        unit: "per design set",
+        scope: "Visual identity & campaign assets",
+        items: [
+          "Brand logos, banners, thumbnails & illustrations",
+          "Product visuals and social launch graphics",
+          "Print and web-ready export files"
+        ]
+      },
+      {
+        key: "microdrama",
+        name: "Microdramas",
+        inr: 4999,
+        unit: "per episode",
+        scope: "Vertical episodic storytelling",
+        items: [
+          "Episode scripting & visual direction",
+          "Cinematic AI-assisted scene production",
+          "Sound design, pacing & mobile 9:16 export"
+        ]
+      },
+      {
+        key: "video_song_p1",
+        name: "Video songs (4 to 5 minutes)",
+        inr: 50000,
+        unit: "Package 1 · per song",
+        scope: "Three production tiers available",
+        items: [
+          "Package 1: ₹50,000 per song",
+          "Package 2: ₹75,000 per song",
+          "Package 3: ₹1,00,000 per song",
+          "Full visual treatment, editing & color grade"
+        ]
+      }
+    ];
+
+    // Monthly campaign packages (Updated to ₹29,999 / ₹59,999 / ₹89,999)
+    const MONTHLY_PACKAGES = [
+      {
+        key: "monthly_starter",
+        tier: "starter",
+        name: "Starter",
+        inr: 29999,
+        unit: "per month",
+        scope: "5 videos every month",
+        items: [
+          "5 videos per month",
+          "Monthly creative planning",
+          "Format mix agreed in the plan"
+        ]
+      },
+      {
+        key: "monthly_growth",
+        tier: "growth",
+        name: "Growth",
+        inr: 59999,
+        unit: "per month",
+        scope: "10 videos every month",
+        featured: true,
+        badge: "Recommended",
+        items: [
+          "10 videos per month",
+          "Monthly creative calendar",
+          "Creative direction & priority production",
+          "Format mix agreed in the plan"
+        ]
+      },
+      {
+        key: "monthly_scale",
+        tier: "scale",
+        name: "Scale",
+        inr: 89999,
+        unit: "per month",
+        scope: "15 videos every month",
+        items: [
+          "15 videos per month",
+          "Advanced creative direction",
+          "Monthly campaign planning & priority production",
+          "Format mix agreed in the plan"
+        ]
+      }
+    ];
+
+    // Full catalog for Calculator & Contact Service Dropdown
+    const CALCULATOR_SERVICES = [
+      { key: "ai_commercial", label: "AI product commercial (up to 15s)", inr: 5000, type: "single", unitLabel: "Number of videos" },
+      { key: "ugc_video", label: "UGC-style videos (up to 20s)", inr: 4500, type: "single", unitLabel: "Number of projects" },
+      { key: "film_60s", label: "Films — up to 60s (incl. GST)", inr: 10999, type: "single", unitLabel: "Number of films", gstIncluded: true },
+      { key: "film_short_20m", label: "Films — 20-minute short film (incl. GST)", inr: 100000, type: "single", unitLabel: "Number of films", gstIncluded: true },
+      { key: "film_feature", label: "Films — 2 to 3 hour movie (incl. GST)", inr: 1200000, type: "single", unitLabel: "Number of movies", gstIncluded: true },
+      { key: "yt_ig_short", label: "YouTube & Instagram videos — up to 60s", inr: 2500, type: "single", unitLabel: "Number of videos" },
+      { key: "yt_ig_long", label: "YouTube & Instagram videos — long-form (10–15 min)", inr: 5000, type: "single", unitLabel: "Number of videos" },
+      { key: "real_estate_ad", label: "Real estate commercial ads", inr: 5000, type: "single", unitLabel: "Number of videos" },
+      { key: "audio_song", label: "Audio songs", inr: 5000, type: "single", unitLabel: "Number of songs" },
+      { key: "design_pack", label: "Photos, banners, logos and design", inr: 2500, type: "single", unitLabel: "Number of packages" },
+      { key: "microdrama", label: "Microdramas (per episode)", inr: 4999, type: "single", unitLabel: "Number of episodes" },
+      { key: "video_song_p1", label: "Video songs (4–5 min) — Package 1", inr: 50000, type: "single", unitLabel: "Number of songs" },
+      { key: "video_song_p2", label: "Video songs (4–5 min) — Package 2", inr: 75000, type: "single", unitLabel: "Number of songs" },
+      { key: "video_song_p3", label: "Video songs (4–5 min) — Package 3", inr: 100000, type: "single", unitLabel: "Number of songs" },
+      { key: "monthly_starter", label: "Monthly campaign — Starter (5 videos/mo)", inr: 29999, type: "monthly", tier: "starter", unitLabel: "Number of months" },
+      { key: "monthly_growth", label: "Monthly campaign — Growth (10 videos/mo)", inr: 59999, type: "monthly", tier: "growth", unitLabel: "Number of months" },
+      { key: "monthly_scale", label: "Monthly campaign — Scale (15 videos/mo)", inr: 89999, type: "monthly", tier: "scale", unitLabel: "Number of months" },
+      { key: "architecture", label: "Architecture (Core practice — sq ft or % value)", type: "space", spaceKey: "architecture" },
+      { key: "interior", label: "Interior design (Core practice — sq ft or % value)", type: "space", spaceKey: "interior" }
+    ];
+
+    /* ========================================================================
+       APP STATE & HELPERS
+       ======================================================================== */
+    const state = {
+      currency: "INR",
+      pricingOption: "standard", // "standard" | "founding"
+      activeCategory: "All",
+      spaceMode: "sqft" // "sqft" | "pct"
+    };
+
+    function formatMoney(amount, currency) {
+      const meta = CURRENCY_META[currency];
+      return meta.symbol + Math.round(amount).toLocaleString(meta.locale);
+    }
+
+    function getBasePrice(key, currency, inrFallback) {
+      if (currency === "INR") return inrFallback;
+      const val = ALT_PRICES[currency] ? ALT_PRICES[currency][key] : null;
+      return typeof val === "number" ? val : null;
+    }
+
+    function getFoundingDiscountRate(currency, tier) {
+      if (currency === "INR") return 0.10;
+      return tier === "scale" ? 0.10 : 0.05;
+    }
+
+    /* ========================================================================
+       RENDERERS
+       ======================================================================== */
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = SERVICES_DATA.map((svc) => `
+        <article class="service-card ${svc.core ? "is-core" : ""}">
+          <!-- REPLACE: Swap this Demo slot div with your 16:9 <video> or iframe embed for ${svc.title} -->
+          <div class="demo-slot-16x9" style="background: ${svc.grad};">
+            <span class="slot-bokeh" style="background: ${svc.orb};"></span>
+            <span class="play-dot" aria-hidden="true">&#9654;</span>
+            <span class="demo-slot-title">Demo slot · ${svc.title}</span>
+            <span class="demo-slot-hint">16:9 video placeholder</span>
+          </div>
+          <div class="service-meta">
+            <span class="service-num">${svc.num}</span>
+            ${svc.core ? '<span class="pill-tag">Core practice</span>' : ""}
+          </div>
+          <h3>${svc.title}</h3>
+          <p class="service-desc">${svc.desc}</p>
+          <p class="service-note">Made with AI and professional software.</p>
+        </article>
+      `).join("");
+    }
+
+    function renderWork() {
+      const bar = document.getElementById("workFilterBar");
+      const allCats = ["All", ...WORK_CATEGORIES];
+      bar.innerHTML = allCats.map((cat) => `
+        <button
+          type="button"
+          class="filter-chip"
+          data-category="${cat}"
+          aria-pressed="${cat === state.activeCategory ? "true" : "false"}"
+        >${cat}</button>
+      `).join("");
+
+      const grid = document.getElementById("workGrid");
+      grid.innerHTML = WORK_SLOTS.map((slot) => `
+        <article
+          class="reel-card"
+          data-category="${slot.category}"
+          style="background: ${slot.grad};"
+        >
+          <!-- REPLACE: Insert your 9:16 vertical video for Demo slot ${slot.id} (${slot.category}) -->
+          <span class="reel-bokeh" style="background: ${slot.orb};" aria-hidden="true"></span>
+          <span class="reel-cat">${slot.category}</span>
+          <div class="reel-footer">
+            <span class="reel-slot">Demo slot ${slot.id}</span>
+            <span class="reel-ratio">9:16 vertical video</span>
+          </div>
+        </article>
+      `).join("");
+
+      updateWorkFilter();
+    }
+
+    function updateWorkFilter() {
+      const cards = document.querySelectorAll("#workGrid .reel-card");
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = state.activeCategory === "All" || card.dataset.category === state.activeCategory;
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      document.getElementById("workCount").textContent =
+        state.activeCategory === "All"
+          ? `Showing all ${visible} vertical demo slots across 10 categories.`
+          : `Showing ${visible} demo slots in ${state.activeCategory}.`;
+
+      document.querySelectorAll("#workFilterBar .filter-chip").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.category === state.activeCategory ? "true" : "false");
+      });
+    }
+
+    function renderLanguages() {
+      const grid = document.getElementById("langGrid");
+      grid.innerHTML = LANGUAGES_DATA.map((lang) => `
+        <div class="lang-chip">
+          <span class="lang-native">${lang.native}</span>
+          <span class="lang-en">${lang.en}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderPricing() {
+      const cur = state.currency;
+      const isFounding = state.pricingOption === "founding";
+
+      // Update market note
+      const noteEl = document.getElementById("marketNote");
+      if (cur === "INR") {
+        noteEl.textContent = isFounding
+          ? "India (INR ₹) · Founding 4 active: 10% off monthly video campaigns locked for 12 months. Single projects stay at standard rates."
+          : "India (INR ₹) · Prices are fixed per market, not currency conversions. Toggle Founding 4 for recurring monthly savings.";
+      } else {
+        noteEl.textContent = `${CURRENCY_META[cur].marketName} (${cur}) · Prices are fixed per market, not currency conversions. Unset items display Quote on request until populated in ALT_PRICES.`;
+      }
+
+      // Render Single Packages
+      const singleGrid = document.getElementById("singlePricingGrid");
+      singleGrid.innerHTML = SINGLE_PACKAGES.map((pkg) => {
+        const priceVal = getBasePrice(pkg.key, cur, pkg.inr);
+        const displayPrice = priceVal !== null ? formatMoney(priceVal, cur) : "Quote on request";
+        return `
+          <article class="price-card ${pkg.featured ? "featured" : ""}">
+            <div class="price-top">
+              <h4 style="font-size: 1.18rem;">${pkg.name}</h4>
+              ${pkg.badge ? `<span class="pill-tag">${pkg.badge}</span>` : ""}
+            </div>
+            <div class="price-amount-wrap">
+              <span class="price-amount">${displayPrice}</span>
+              ${priceVal !== null ? `<span class="price-unit">${pkg.unit}</span>` : ""}
+            </div>
+            <p class="price-scope">${pkg.scope}</p>
+            <ul class="price-list">
+              ${pkg.items.map((item) => `<li>${item}</li>`).join("")}
+            </ul>
+            ${pkg.footnote ? `<p class="price-footnote">${pkg.footnote}</p>` : ""}
+          </article>
+        `;
+      }).join("");
+
+      // Render Monthly Packages
+      const monthlyGrid = document.getElementById("monthlyPricingGrid");
+      monthlyGrid.innerHTML = MONTHLY_PACKAGES.map((pkg) => {
+        const baseVal = getBasePrice(pkg.key, cur, pkg.inr);
+        const discountRate = getFoundingDiscountRate(cur, pkg.tier);
+        const pctLabel = Math.round(discountRate * 100) + "% Founding 4 off";
+
+        let amountHtml = `<span class="price-amount">Quote on request</span>`;
+        if (baseVal !== null) {
+          if (isFounding) {
+            const discounted = Math.round(baseVal * (1 - discountRate));
+            amountHtml = `
+              <span class="price-amount">${formatMoney(discounted, cur)}</span>
+              <span class="price-strike">${formatMoney(baseVal, cur)}</span>
+              <span class="price-unit">${pkg.unit}</span>
+            `;
+          } else {
+            amountHtml = `
+              <span class="price-amount">${formatMoney(baseVal, cur)}</span>
+              <span class="price-unit">${pkg.unit}</span>
+            `;
+          }
+        }
+
+        return `
+          <article class="price-card ${pkg.featured ? "featured" : ""}">
+            <div class="price-top">
+              <h4 style="font-size: 1.24rem;">${pkg.name}</h4>
+              <span class="pill-tag ${isFounding ? "rose" : ""}">
+                ${isFounding ? pctLabel : (pkg.badge || "Recurring")}
+              </span>
+            </div>
+            <div class="price-amount-wrap">${amountHtml}</div>
+            <p class="price-scope">${pkg.scope}</p>
+            <ul class="price-list">
+              ${pkg.items.map((item) => `<li>${item}</li>`).join("")}
+            </ul>
+            <p class="price-footnote">
+              ${isFounding
+                ? "Locked for 12 months for the first 4 qualifying recurring clients."
+                : "Monthly production schedule agreed upfront."}
+            </p>
+          </article>
+        `;
+      }).join("");
+
+      // Render Spatial Rates (Architecture & Interior Design)
+      const archSq = SPACE_RATES.architecture.perSqFt[cur];
+      const intSq = SPACE_RATES.interior.perSqFt[cur];
+
+      document.getElementById("archRatePills").innerHTML = `
+        <span class="rate-pill">${archSq !== null ? formatMoney(archSq, cur) + " / sq ft" : "Per sq ft: Quote on request"}</span>
+        <span class="rate-pill">${SPACE_RATES.architecture.pctOfValue}% of project value</span>
+      `;
+      document.getElementById("interiorRatePills").innerHTML = `
+        <span class="rate-pill">${intSq !== null ? formatMoney(intSq, cur) + " / sq ft" : "Per sq ft: Quote on request"}</span>
+        <span class="rate-pill">${SPACE_RATES.interior.pctOfValue}% of project value</span>
+      `;
+
+      // Sync segmented buttons
+      document.querySelectorAll("[data-currency]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.currency === cur ? "true" : "false");
+      });
+      document.querySelectorAll("[data-tier]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.tier === state.pricingOption ? "true" : "false");
+      });
+
+      const calcCur = document.getElementById("calcCurrency");
+      if (calcCur.value !== cur) calcCur.value = cur;
+
+      updateCalculator();
+    }
+
+    function populateDropdowns() {
+      const calcService = document.getElementById("calcService");
+      const cService = document.getElementById("cService");
+      const serviceOptions = CALCULATOR_SERVICES.map(
+        (s) => `<option value="${s.key}">${s.label}</option>`
+      ).join("");
+      calcService.innerHTML = serviceOptions;
+      cService.innerHTML = serviceOptions;
+
+      const cLanguage = document.getElementById("cLanguage");
+      cLanguage.innerHTML =
+        LANGUAGES_DATA.map((l) => `<option value="${l.en} (${l.native})">${l.en} — ${l.native}</option>`).join("") +
+        `<option value="Others">Others</option>`;
+    }
+
+    function updateCalculator() {
+      const serviceKey = document.getElementById("calcService").value;
+      const cur = document.getElementById("calcCurrency").value;
+      const svc = CALCULATOR_SERVICES.find((s) => s.key === serviceKey);
+      if (!svc) return;
+
+      const qtyWrap = document.getElementById("qtyFieldWrap");
+      const spaceWrap = document.getElementById("spaceModeWrap");
+      const areaWrap = document.getElementById("spaceAreaWrap");
+      const valWrap = document.getElementById("spaceValueWrap");
+
+      const rush = document.getElementById("addonRush").checked;
+      const extraRev = document.getElementById("addonRevision").checked;
+      const rawFiles = document.getElementById("addonRaw").checked;
+      const addonMultiplier = 1 + (rush ? 0.25 : 0) + (extraRev ? 0.10 : 0) + (rawFiles ? 0.20 : 0);
+
+      let total = null;
+      let noteParts = [];
+
+      if (svc.type === "space") {
+        qtyWrap.hidden = true;
+        spaceWrap.hidden = false;
+        areaWrap.hidden = state.spaceMode !== "sqft";
+        valWrap.hidden = state.spaceMode !== "pct";
+        document.getElementById("calcProjectValueLabel").textContent =
+          `Estimated total project value (${cur} ${CURRENCY_META[cur].symbol})`;
+
+        const rateObj = SPACE_RATES[svc.spaceKey];
+        if (state.spaceMode === "sqft") {
+          const sqRate = rateObj.perSqFt[cur];
+          const area = Math.max(0, parseFloat(document.getElementById("calcArea").value) || 0);
+          if (sqRate !== null && area > 0) {
+            total = area * sqRate * addonMultiplier;
+            noteParts.push(`${area.toLocaleString()} sq ft × ${formatMoney(sqRate, cur)}/sq ft baseline rate.`);
+          } else if (sqRate === null) {
+            noteParts.push(`Per sq ft rate for ${CURRENCY_META[cur].marketName} is quoted on request.`);
+          }
+        } else {
+          const projVal = Math.max(0, parseFloat(document.getElementById("calcProjectValue").value) || 0);
+          if (projVal > 0) {
+            total = projVal * (rateObj.pctOfValue / 100) * addonMultiplier;
+            noteParts.push(`${rateObj.pctOfValue}% of ${formatMoney(projVal, cur)} project value.`);
+          }
+        }
+        noteParts.push("Led by Ar. Karmukilan K (COA Reg. CA/2026/200255).");
+      } else {
+        qtyWrap.hidden = false;
+        spaceWrap.hidden = true;
+        document.getElementById("calcQtyLabel").textContent = svc.unitLabel || "Quantity";
+        const qty = Math.max(1, parseInt(document.getElementById("calcQty").value, 10) || 1);
+        let unitPrice = getBasePrice(svc.key, cur, svc.inr);
+
+        if (unitPrice !== null) {
+          if (svc.type === "monthly" && state.pricingOption === "founding") {
+            const disc = getFoundingDiscountRate(cur, svc.tier);
+            unitPrice = unitPrice * (1 - disc);
+            noteParts.push(`Founding 4 (${Math.round(disc * 100)}% off) applied to monthly campaign.`);
+          } else if (svc.type === "single" && state.pricingOption === "founding") {
+            noteParts.push("Standard pricing applies (Founding 4 is for monthly packages only).");
+          }
+          total = unitPrice * qty * addonMultiplier;
+          if (svc.gstIncluded) noteParts.push("Film pricing includes GST.");
+        } else {
+          noteParts.push(`${CURRENCY_META[cur].marketName} rates are custom quoted until added in ALT_PRICES.`);
+        }
+      }
+
+      if (rush || extraRev || rawFiles) {
+        const chosen = [];
+        if (rush) chosen.push("rush +25%");
+        if (extraRev) chosen.push("extra revision +10%");
+        if (rawFiles) chosen.push("raw files +20%");
+        noteParts.push("Includes " + chosen.join(", ") + ".");
+      }
+
+      const totalEl = document.getElementById("calcTotalDisplay");
+      const advanceEl = document.getElementById("calcAdvanceDisplay");
+      const noteEl = document.getElementById("calcNote");
+
+      if (total !== null && total > 0) {
+        totalEl.textContent = formatMoney(total, cur);
+        advanceEl.textContent = formatMoney(total * 0.4, cur);
+      } else {
+        totalEl.textContent = "Quote on request";
+        advanceEl.textContent = "40% on quote";
+      }
+
+      noteEl.textContent = noteParts.join(" ");
+    }
+
+    function renderContactLinks() {
+      const container = document.getElementById("contactLinks");
+      container.innerHTML = `
+        <a class="contact-link-item" href="mailto:${CONTACT_CONFIG.email}">
+          <span>Email</span>
+          <strong>${CONTACT_CONFIG.email}</strong>
+        </a>
+        <a class="contact-link-item" href="${CONTACT_CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer">
+          <span>Instagram</span>
+          <strong>${CONTACT_CONFIG.instagramLabel}</strong>
+        </a>
+        <a class="contact-link-item" href="${CONTACT_CONFIG.linkedinUrl}" target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn</span>
+          <strong>${CONTACT_CONFIG.linkedinLabel}</strong>
+        </a>
+        <a class="contact-link-item" href="${CONTACT_CONFIG.youtubeUrl}" target="_blank" rel="noopener noreferrer">
+          <span>YouTube</span>
+          <strong>${CONTACT_CONFIG.youtubeLabel}</strong>
+        </a>
+      `;
+    }
+
+    function buildEnquiryPayload() {
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const brand = document.getElementById("cBrand").value.trim() || "Not specified";
+      const market = document.getElementById("cMarket").value;
+      const serviceSelect = document.getElementById("cService");
+      const serviceLabel = serviceSelect.options[serviceSelect.selectedIndex]?.text || "";
+      const language = document.getElementById("cLanguage").value;
+      const qty = document.getElementById("cQty").value.trim() || "Not specified";
+      const budget = document.getElementById("cBudget").value.trim() || "Not specified";
+      const brief = document.getElementById("cBrief").value.trim();
+
+      const subject = `Project enquiry — ${serviceLabel} (${name || "New client"})`;
+      const body = [
+        "Hello Bokehbox Studios,",
+        "",
+        `Name: ${name}`,
+        `Work email: ${email}`,
+        `Brand / company: ${brand}`,
+        `Market: ${market}`,
+        `Service needed: ${serviceLabel}`,
+        `Video language: ${language}`,
+        `Number of videos / scope: ${qty}`,
+        `Estimated budget: ${budget}`,
+        "",
+        "Project brief:",
+        brief
+      ].join("\n");
+
+      return { name, email, brief, subject, body };
+    }
+
+    /* ========================================================================
+       EVENT LISTENERS & INITIALIZATION
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderServices();
+      renderWork();
+      renderLanguages();
+      populateDropdowns();
+      renderContactLinks();
+      renderPricing();
+
+      // Mobile drawer toggle
+      const menuBtn = document.getElementById("menuToggle");
+      const drawer = document.getElementById("mobileDrawer");
+      menuBtn.addEventListener("click", () => {
+        const isOpen = drawer.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+      drawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          drawer.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Work category filter
+      document.getElementById("workFilterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-chip");
+        if (!btn) return;
+        state.activeCategory = btn.dataset.category;
+        updateWorkFilter();
+      });
+
+      // Pricing currency & tier controls
+      document.querySelectorAll("[data-currency]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.currency = btn.dataset.currency;
+          renderPricing();
+        });
+      });
+      document.querySelectorAll("[data-tier]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.pricingOption = btn.dataset.tier;
+          renderPricing();
+        });
+      });
+
+      // Direct links from Core Practice to Calculator
+      document.querySelectorAll("[data-select-service]").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("calcService").value = link.dataset.selectService;
+          updateCalculator();
+        });
+      });
+
+      // Calculator inputs
+      ["calcService", "calcQty", "calcArea", "calcProjectValue", "addonRush", "addonRevision", "addonRaw"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateCalculator);
+        document.getElementById(id).addEventListener("change", updateCalculator);
+      });
+
+      document.getElementById("calcCurrency").addEventListener("change", (e) => {
+        state.currency = e.target.value;
+        renderPricing();
+      });
+
+      document.querySelectorAll("[data-space-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.spaceMode = btn.dataset.spaceMode;
+          document.querySelectorAll("[data-space-mode]").forEach((b) => {
+            b.setAttribute("aria-pressed", b.dataset.spaceMode === state.spaceMode ? "true" : "false");
+          });
+          updateCalculator();
+        });
+      });
+
+      // Calculator -> Pre-fill Contact Form
+      document.getElementById("calcQuoteBtn").addEventListener("click", () => {
+        const serviceKey = document.getElementById("calcService").value;
+        const cur = document.getElementById("calcCurrency").value;
+        const totalText = document.getElementById("calcTotalDisplay").textContent;
+        const noteText = document.getElementById("calcNote").textContent;
+        const svc = CALCULATOR_SERVICES.find((s) => s.key === serviceKey);
+
+        document.getElementById("cService").value = serviceKey;
+        document.getElementById("cMarket").value = CURRENCY_META[cur].marketName;
+        document.getElementById("cBudget").value = totalText;
+
+        if (svc && svc.type === "space") {
+          document.getElementById("cQty").value =
+            state.spaceMode === "sqft"
+              ? `${document.getElementById("calcArea").value} sq ft`
+              : `Project value ${formatMoney(parseFloat(document.getElementById("calcProjectValue").value) || 0, cur)}`;
+        } else {
+          document.getElementById("cQty").value = document.getElementById("calcQty").value;
+        }
+
+        const briefField = document.getElementById("cBrief");
+        if (!briefField.value.trim()) {
+          briefField.value = `Quote estimate from calculator: ${totalText}. ${noteText}`;
+        }
+
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("cName").focus({ preventScroll: true });
+      });
+
+      // Contact form submission -> mailto:
+      const form = document.getElementById("enquiryForm");
+      const statusEl = document.getElementById("formStatus");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const payload = buildEnquiryPayload();
+        if (!payload.name || !payload.email || !payload.brief) {
+          statusEl.textContent = "Please fill in your name, work email, and project brief.";
+          return;
+        }
+        const mailtoUrl = `mailto:${encodeURIComponent(CONTACT_CONFIG.email)}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+        statusEl.textContent = "Opening your email app with your enquiry filled in. You can also copy the text anytime.";
+        window.location.href = mailtoUrl;
+      });
+
+      document.getElementById("copyEnquiryBtn").addEventListener("click", async () => {
+        const payload = buildEnquiryPayload();
+        const fullText = `To: ${CONTACT_CONFIG.email}\nSubject: ${payload.subject}\n\n${payload.body}`;
+        try {
+          await navigator.clipboard.writeText(fullText);
+          statusEl.textContent = "Enquiry copied to clipboard. Paste it into any email or message app.";
+        } catch {
+          statusEl.textContent = "Copy was blocked by the browser. Use Prepare enquiry to open your email app.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
